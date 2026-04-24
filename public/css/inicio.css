@@ -1,0 +1,657 @@
+/* ===== IMPORTAR FUENTE MONTSERRAT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* ===== TIPOGRAFÍA GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #2d1a22;
+}
+
+/* Aplica Montserrat a todos los elementos */
+button, input, select, textarea, a, p, h1, h2, h3, h4, h5, h6, span, div {
+    font-family: 'Montserrat', sans-serif;
+}
+
+.header {
+  height: 280px;
+  background-image: url("/img_inicio/banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  position: relative; /* ← agregar esto */
+}
+
+.btmenu {
+  gap: 10px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  position: absolute;  /* ← cambiar "flex" por "absolute" */
+  bottom: 0;           /* ← pega el menú al borde inferior del header */
+  left: 0;
+  width: 100%;
+
+  padding: 10px 0;
+}
+
+/* ===== CUADRADOS VERTICALES DEL HEADER ===== */
+.header-right-boxes {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 20;
+}
+
+.header-box {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-box:hover {
+    background: rgba(119, 44, 64, 0.85);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateX(-3px) scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.header-box-icon {
+    font-size: 1.3rem;
+    margin-bottom: 2px;
+}
+
+.header-box-text {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+    .header-right-boxes {
+        right: 10px;
+        gap: 8px;
+    }
+    .header-box {
+        width: 40px;
+        height: 40px;
+    }
+    .header-box-icon {
+        font-size: 1rem;
+    }
+    .header-box-text {
+        font-size: 0.45rem;
+    }
+}
+
+
+
+
+/*HERE*/
+
+
+/* ===== DROPDOWN LIQUID GLASS ===== */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-trigger {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 24px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dropdown-trigger::after {
+  content: "▼";
+  font-size: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.dropdown.active .dropdown-trigger::after {
+  transform: rotate(180deg);
+}
+
+.dropdown-trigger:hover {
+  background: rgba(119, 44, 64, 0.85);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Menú desplegable */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 220px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  padding: 8px 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 100;
+}
+
+.dropdown.active .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Items del menú */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  color: #2d1a22;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.dropdown-item:hover {
+  background: rgba(119, 44, 64, 0.1);
+  border-left-color: #772C40;
+  color: #772C40;
+  padding-left: 24px;
+}
+
+.dropdown-icon {
+  font-size: 1.1rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* Separador */
+.dropdown-divider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 6px 0;
+}
+
+/* Título de sección */
+.dropdown-title {
+  padding: 8px 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #772C40;
+  background: rgba(119, 44, 64, 0.05);
+}
+
+
+
+
+
+
+
+
+/* ===== BOTONES DEL HEADER ===== */
+.btmenu {
+  gap: 12px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  width: 100%;
+  padding: 0;
+  z-index: 10;
+}
+
+.btmenu a button,
+.btmenu button {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 24px;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto hover */
+.btmenu a button:hover,
+.btmenu button:hover {
+  background: rgba(119, 44, 64, 0.85);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Efecto active (click) */
+.btmenu a button:active,
+.btmenu button:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive: botones más pequeños en móvil */
+@media (max-width: 768px) {
+  .btmenu {
+    gap: 8px;
+    bottom: 12px;
+  }
+  
+  .btmenu a button,
+  .btmenu button {
+    padding: 6px 14px;
+    font-size: 0.7rem;
+  }
+}
+
+/* Opcional: efecto de resplandor sutil al hacer hover */
+.btmenu a button:hover,
+.btmenu button:hover {
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/*Propiedades de los cuadrados*/
+.contenedores {
+  display: grid;
+ display: grid; grid-template-columns: repeat(12, 1fr); 
+ grid-template-rows: repeat(15, 6.944vw);
+  /* 100px en 1440px */ gap: 1.319vw;
+  /* 19px en 1440px */  padding: 0.694vw; 
+  /* 10px en 1440px */ max-width: 100%;
+   margin: 0 auto;
+  gap: 19px; /*Interlineado*/
+  padding: 10px;
+  max-width:15000px; /*tamaño de ancho de toda la pagina*/
+  margin: 0 auto;      /* centra */
+
+}
+
+
+  .grid-item {
+    background: linear-gradient(135deg, #772C40, #772C40);/*Color de los cuadrados*/
+    color: white;
+    border-radius: 1.736vw; /* 25px en 1440px */ /* resto igual */ /*Redondeado de los cuadrados*/
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+    overflow: hidden;
+    
+}
+
+
+
+.grid-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.35);
+}
+  
+
+/*Estructura visual de los cuadrados-cada punto representa un cuadrado(10x12)*/
+  .contenedores {
+  grid-template-areas:
+
+    "turismo turismo desarrollo licencias registroc catastro recoleccion mejora isabi saneamiento ingresos avisode"
+    "turismo turismo prog prog prog prog prog prog convocatorias convocatorias convocatorias convocatorias"
+    "planmu planmu prog prog prog prog prog prog convocatorias convocatorias convocatorias convocatorias"
+    "planmu planmu prog prog prog prog prog prog convocatorias convocatorias convocatorias convocatorias"
+    "gaceta gaceta noticias noticias noticias noticias noticias noticias noticias noticias noticias accesibilidad"
+    "informes informes noticias noticias noticias noticias noticias noticias noticias noticias noticias calen"
+    "sentre sentre noticias noticias noticias noticias noticias noticias noticias noticias noticias yt"
+    "declaranet declaranet noticias noticias noticias noticias noticias noticias noticias noticias noticias face"
+    "prosp prosp prosp bienestar bienestar bienestar ordenamiento ordenamiento ordenamiento gobierno gobierno gobierno"
+    "prosp prosp prosp bienestar bienestar bienestar ordenamiento ordenamiento ordenamiento gobierno gobierno gobierno";
+
+}
+
+.turismo { 
+  grid-area: turismo;
+  background: url("/img_inicio/Boton_turismo.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 50px; /*Redondeado de los cuadrados*/
+}
+
+.planmu{
+  grid-area: planmu;
+  background: url("/img_inicio/Boton_Protección Civil.png");
+  background-size: cover;
+  background-position: center;
+  border-radius: 50px; /*Redondeado de los cuadrados*/
+
+}
+
+.desarrollo {
+  grid-area: desarrollo;
+  background: url("/img_inicio/Boton_Desarrollo Urbano.png");
+  background-size: cover;
+  background-position: center;
+}
+
+
+.licencias {
+  grid-area: licencias;
+  background: url("/img_inicio/Boton_Licencias digitales.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.registroc{
+  grid-area: registroc;
+  background:url("/img_inicio/Boton_Registro Civil.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.catastro{
+  grid-area: catastro;
+  background:url("/img_inicio/Boton_Catastro.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.recoleccion{
+  grid-area: recoleccion;
+  background: url("/img_inicio/Boton_Recolección.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.mejora{grid-area: mejora;
+  background:
+    url("/img_inicio/Boton_Mejora regulatoria.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.isabi{grid-area: isabi;
+  background:
+    url("/img_inicio/Boton_ISABI.png");
+  background-size: cover;
+  background-position: center;
+  
+}
+
+.saneamiento{grid-area: saneamiento;
+  background:
+    url("/img_inicio/Boton_Saneamiento.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.ingresos{grid-area: ingresos;
+  background:
+    url("/img_inicio/Boton_ingresos.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.avisode{
+  grid-area: avisode;
+  background: url("/img_inicio/Boton_privacidad.png");
+  background-size: cover;
+  background-position: center;
+}
+.prog{grid-area: prog;}
+.convocatorias{grid-area: convocatorias;}
+.gaceta {grid-area: gaceta;}
+.informes {grid-area: informes;}
+.sentre {grid-area: sentre;}
+.declaranet {grid-area: declaranet;}
+.noticias {grid-area: noticias;}
+
+.prosp{
+  grid-area: prosp;
+  background: url("/img_inicio/Boton_Prosperidad.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.bienestar{
+  grid-area: bienestar;
+  background: url("/img_inicio/Boton_justicia.png");
+  background-size: cover;
+  background-position: center;
+  ;}
+
+.ordenamiento{
+  grid-area: ordenamiento;
+  background: url("/img_inicio/Boton_ordenamiento.png");
+  background-size: cover;
+  background-position: center;
+}
+.accesibilidad{
+  grid-area: accesibilidad;
+  background: url("/img_inicio/Boton_accesibilidad.png");
+  background-size: cover;
+  background-position: center;
+}
+.gobierno{
+  grid-area: gobierno;
+    background: url("/img_inicio/Boton_GobiernoTransparente.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.calen{grid-area: calen;}
+.yt{grid-area: yt;}
+.face{grid-area: face;}
+
+
+
+/* ===== SLIDER MEJORADO ===== */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* más suave */
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Flechas bonitas */
+.slider .nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: white;
+  font-size: 1.2rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.slider .nav:hover {
+  background: rgba(119, 44, 64, 0.75);
+  border-color: transparent;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider .prev { left: 10px; }
+.slider .next { right: 10px; }
+
+/* Puntos indicadores */
+.slider-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.slider-dots .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.slider-dots .dot.active {
+  background: white;
+  transform: scale(1.3);
+}
+
+/* ===== SLIDER DE NOTICIAS ===== */
+.noticias {
+  position: relative;
+  overflow: hidden;
+}
+
+.noticias .slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.noticias .slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.noticias .slide {
+  min-width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.noticias .nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: white;
+  font-size: 1.2rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.noticias .nav:hover {
+  background: rgba(119, 44, 64, 0.75);
+  border-color: transparent;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.noticias .prev { left: 10px; }
+.noticias .next { right: 10px; }
+
+.noticias .slider-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.noticias .slider-dots .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.noticias .slider-dots .dot.active {
+  background: white;
+  transform: scale(1.3);
+}
