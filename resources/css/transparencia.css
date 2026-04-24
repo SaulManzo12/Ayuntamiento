@@ -1,0 +1,587 @@
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #e8e9ed;
+    color: #333;
+}
+
+/* ─── Layout principal ─── */
+.portal-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SIDEBAR
+   ═══════════════════════════════════════════════════════════ */
+.sidebar {
+    width: 350px;
+    background: linear-gradient(180deg, #621132 0%, #5a0f2d 100%);
+    color: rgb(255, 255, 255);
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    position: relative;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 24px 20px;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo-circle {
+    width: 44px;
+    height: 44px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #621132;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.sidebar-header h1 {
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+/* ─── Menú ─── */
+.menu-section {
+    padding: 8px 0;
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+}
+
+.menu-title:hover {
+    background: rgba(255,255,255,0.07);
+}
+
+.menu-title.active-single {
+    background: #cd20653f;
+    color: white;
+}
+
+.menu-icon {
+    width: 20px;
+    height: 20px;
+    opacity: 0.9;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.menu-label {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.menu-arrow {
+    transition: transform 0.3s;
+    font-size: 11px;
+    margin-left: auto;
+    opacity: 0.6;
+    font-weight: 300;
+    display: inline-block;
+}
+
+/* ─── Submenú nivel 2 ─── */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: rgba(0,0,0,0.2);
+}
+
+.menu-item.active .submenu {
+    max-height: 1500px;
+}
+
+/* ─── Submenú nivel 3 ─── */
+.submenu-item {
+    position: relative;
+}
+
+.submenu-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 20px 11px 58px;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+}
+
+.submenu-title:hover {
+    background: rgba(255,255,255,0.05);
+    padding-left: 62px;
+}
+
+.submenu-item.active .submenu-title {
+    background: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.sub-submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    background: rgba(0,0,0,0.15);
+}
+
+.submenu-item.active .sub-submenu {
+    max-height: 600px;
+}
+
+/* ─── Enlace hoja ─── */
+.sub-submenu-link {
+    display: block;
+    padding: 10px 20px 10px 78px;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-size: 14px;
+    color: rgba(255,255,255,0.82);
+    border-left: 3px solid transparent;
+}
+
+.sub-submenu-link:hover {
+    background: rgba(255,255,255,0.05);
+    padding-left: 82px;
+    color: rgba(255,255,255,0.85);
+}
+
+.sub-submenu-link.active {
+    background: white;
+    color: #621132;
+    font-weight: 500;
+    border-left-color: #d32f2f;
+}
+
+/* Enlace directo nivel 2 (sin hijos) */
+.submenu > .sub-submenu-link {
+    padding-left: 58px;
+}
+
+.submenu > .sub-submenu-link:hover {
+    padding-left: 62px;
+}
+
+/* ─── Breadcrumb móvil ─── */
+.mobile-breadcrumb {
+    display: none;
+    padding: 16px 20px;
+    background: rgba(0,0,0,0.2);
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.back-button {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+.breadcrumb-text {
+    font-weight: 500;
+    font-size: 16px;
+    color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONTENIDO PRINCIPAL
+   ═══════════════════════════════════════════════════════════ */
+.main-content {
+    flex: 1;
+    background: #e8e9ed;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.page-header {
+    background: white;
+    padding: 22px 40px;
+    border-bottom: 1px solid #d5d8de;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.page-header h1 {
+    font-size: 27px;
+    font-weight: 600;
+    color: #4a5568;
+    letter-spacing: -0.3px;
+}
+
+/* ─── Breadcrumb ─── */
+.breadcrumb {
+    padding: 18px 40px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.breadcrumb a {
+    color: #5a6c7d;
+    text-decoration: none;
+    margin: 0 3px;
+    transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+    color: #d32f2f;
+}
+
+.breadcrumb .separator {
+    margin: 0 8px;
+    color: #a0aec0;
+}
+
+.breadcrumb .current {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+/* ─── Área de contenido ─── */
+.content-area {
+    padding: 32px 40px;
+    flex: 1;
+}
+
+.page-intro {
+    margin-bottom: 28px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2c3e50;
+    letter-spacing: -0.3px;
+}
+
+/* ─── Card ─── */
+.content-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.card-header {
+    padding: 22px 28px;
+    border-bottom: 1px solid #e8e9ed;
+}
+
+.card-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* ─── Tabla de documentos ─── */
+.document-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.document-table thead {
+    background: #f8f9fa;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.document-table th {
+    padding: 16px 28px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.document-table td {
+    padding: 18px 28px;
+    border-bottom: 1px solid #f1f3f5;
+    color: #334155;
+    font-size: 14px;
+}
+
+.document-table tbody tr {
+    transition: background 0.2s;
+}
+
+.document-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.col-download {
+    text-align: right;
+    width: 220px;
+}
+
+/* ─── Enlace de descarga ─── */
+.download-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #d32f2f;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.25s;
+}
+
+.download-link:hover {
+    color: #b71c1c;
+    gap: 14px;
+}
+
+.pdf-icon {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(220,53,69,0.3);
+    flex-shrink: 0;
+}
+
+/* ─── Estado vacío ─── */
+.empty-state {
+    text-align: center;
+    padding: 40px !important;
+    color: #718096;
+    font-size: 15px;
+}
+
+/* ─── Bienvenida ─── */
+.welcome-card {
+    padding: 0;
+}
+
+.welcome-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 40px;
+    text-align: center;
+    gap: 16px;
+}
+
+.welcome-icon svg {
+    width: 56px;
+    height: 56px;
+    color: #621132;
+    opacity: 0.6;
+}
+
+.welcome-inner h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.welcome-inner p {
+    color: #718096;
+    font-size: 15px;
+    max-width: 380px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MÓVIL
+   ═══════════════════════════════════════════════════════════ */
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    width: 48px;
+    height: 48px;
+    background: #621132;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 1001;
+    transition: all 0.3s;
+}
+
+.mobile-menu-btn:hover {
+    background: #5a0f2d;
+}
+
+.mobile-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 999;
+}
+
+.mobile-overlay.active {
+    display: block;
+}
+
+@media (max-width: 968px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 1000;
+        transform: translateX(-100%);
+        width: 85%;
+        max-width: 350px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-breadcrumb {
+        display: flex;
+    }
+
+    .page-header {
+        padding: 18px 20px 18px 75px;
+    }
+
+    .breadcrumb,
+    .content-area {
+        padding: 20px;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .document-table th,
+    .document-table td {
+        padding: 14px 16px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    .document-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .col-download {
+        width: auto;
+    }
+}
+
+/* Color base de items del menú */
+.menu-title {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.menu-title:hover {
+    color: white;
+}
+
+/* Íconos sin opacity que los apaga */
+.menu-icon {
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.menu-title:hover .menu-icon {
+    color: white;
+}
+
+/* Flecha sin opacity */
+.menu-arrow {
+    opacity: 1;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Submenú nivel 2 */
+.submenu-title {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.submenu-title:hover {
+    color: white;
+}
+
+/* Links nivel 3 */
+.sub-submenu-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.sub-submenu-link:hover {
+    color: white;
+}
+
+/* Seleccionado — igual que admin .active */
+.menu-title.active-single {
+    background: #d32f4a7b;
+    color: white;
+}
+
+.sub-submenu-link.active {
+    background: #d32f4a7b;
+    color: white;
+    font-weight: 500;
+    border-left-color: transparent; /* quita el borde rojo que tenía antes */
+}
